@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RK FRAME — Store Preview</title>
+<style>
+:root{--bg:#08090b;--panel:#14161b;--panel2:#20232a;--line:#30343d;--text:#f7f7f8;--muted:#aeb3bd;--gold:#d9b66f;--green:#55c995;--red:#df7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif}
+header{position:sticky;top:0;z-index:10;background:#090a0bed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:23px;font-weight:950;letter-spacing:2px}.logo span{color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:22px 18px 70px}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#141414;font-weight:800;cursor:pointer}button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button.red{background:#632b30;color:white}button.green{background:#225a43;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hero{padding:50px 30px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 85% 15%,#514126,transparent 38%),linear-gradient(130deg,#1d2026,#090a0c);margin-bottom:26px}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(36px,6vw,62px);margin:10px 0}.hero p{max-width:650px;line-height:1.7;color:var(--muted)}
+h2{font-size:26px}.muted{color:var(--muted)}.small{font-size:12px}.badge{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 10px;color:var(--gold);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.pic{height:180px;display:grid;place-items:center;background:linear-gradient(135deg,#282c34,#101216);font-size:50px;color:var(--gold)}.pic img{width:100%;height:100%;object-fit:cover}.body{padding:15px}.price{font-size:21px;font-weight:900;color:var(--gold);margin:9px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0b0d10;color:white;font:inherit;margin:6px 0 13px}label{font-size:13px;color:#d9dce1}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
+.box{padding:18px;margin:15px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.notice{background:#292316;border:1px solid #69562d;color:#f4dfb2;padding:13px;border-radius:10px;line-height:1.6;margin:14px 0}
+.line{border-bottom:1px solid var(--line);padding:12px 0}.cartrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--line);padding:10px;font-size:14px}
+@media(max-width:600px){nav{padding:12px}.logo{font-size:18px}main{padding:15px 12px 50px}.hero{padding:30px 19px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">RK <span>FRAME</span></div><div class="actions"><button class="alt" onclick="show('shop')">Store</button><button class="alt" onclick="show('cart')">Cart (<span id="count">0</span>)</button><button onclick="show('admin')">Admin</button></div></nav></header>
+<main>
+<section id="shop">
+<div class="hero"><div class="kicker">CUSTOM 3D PRINTED PRODUCTS</div><h1>Make it <span style="color:var(--gold)">Personal.</span></h1><p>તમારા ખાસ પળો અને પસંદગીઓને 3D પ્રિન્ટેડ પ્રોડક્ટમાં બદલો. 3D Photo Frames, Name Plates, Statues અને Custom Designs — બધું એક જ જગ્યાએ.</p><div class="actions"><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Shop Now</button><span class="badge">All India Delivery Available</span></div></div>
+<div class="row"><h2 id="catalog">અમારા પ્રોડક્ટ્સ</h2><input id="search" placeholder="પ્રોડક્ટ શોધો..." style="max-width:260px" oninput="renderShop()"></div><div class="grid" id="products"></div>
+</section>
+<section id="cart" class="hidden"><div class="row"><h2>તમારો Cart</h2><button class="alt" onclick="show('shop')">ખરીદી ચાલુ રાખો</button></div><div class="box" id="cartBody"></div><div class="box"><h3>Delivery Details</h3><div class="formgrid">
+<div><label>ગ્રાહકનું પૂરું નામ</label><input id="custName"></div><div><label>મોબાઇલ નંબર</label><input id="custPhone" maxlength="10" inputmode="numeric"></div>
+<div><label>ગામ / શહેર</label><input id="custCity"></div><div><label>જિલ્લો</label><input id="custDistrict"></div>
+<div><label>રાજ્ય</label><input id="custState" value="Gujarat"></div><div><label>પિનકોડ</label><input id="custPin" maxlength="6" inputmode="numeric"></div></div>
+<label>સંપૂર્ણ સરનામું</label><textarea id="custAddress" rows="3"></textarea><label>Payment Method</label><select id="payment"><option>Cash on Delivery</option><option>Online UPI / PhonePe / Google Pay</option></select>
+<div class="notice">UPI ટેસ્ટ: ઓર્ડર થયા પછી PhonePe / Google Pay / અન્ય UPI એપ ખોલવા માટે પેમેન્ટ બટન મળશે. પેમેન્ટ ખરેખર થયું છે તેની ખાતરી તમારી બેંક એપમાં કરવી. આ Previewમાં ઓર્ડર ફક્ત આ ડિવાઇસમાં સેવ થાય છે.</div><button onclick="checkout()">Place Order</button></div></section>
+<section id="confirmation" class="hidden"><div class="box"><h2>ઓર્ડર નોંધાયો! 🎉</h2><p id="confirmationText"></p><div id="upiPaymentBox" class="notice hidden"><b>UPI Payment</b><p>UPI ID: <b id="upiIdText">6354132489@ptaxis</b></p><p>ચુકવવાની રકમ: <b id="upiAmountText"></b></p><div class="actions"><a id="upiPayLink" href="#" style="text-decoration:none"><button>PhonePe / Google Payથી પેમેન્ટ કરો</button></a><button class="alt" onclick="copyUpi()">UPI ID Copy કરો</button></div><p class="small">પેમેન્ટ કર્યા પછી તમારી UPI એપમાં Success અને બેંકમાં જમા થયેલી રકમ તપાસો. આ Preview પેમેન્ટ આપમેળે verify કરતું નથી.</p></div><span class="badge">PREVIEW ORDER — NOT SENT</span><p class="muted small">આ ઓર્ડર ફક્ત આ બ્રાઉઝરના Previewમાં સેવ થયો છે.</p><button onclick="show('shop')">Continue Shopping</button></div></section>
+<section id="admin" class="hidden"><div class="row"><h2>Admin Dashboard</h2><span class="badge">OWNER VIEW · PREVIEW</span></div>
+<div class="notice"><b>Preview Admin Access:</b> હાલમાં આ માત્ર લોકલ ડેમો છે. Demo PIN 7359 છે. Live કરતાં પહેલાં તેને તમારા નંબર 7359364419 માટે વાસ્તવિક SMS OTP અને સુરક્ષિત Admin accessથી બદલવામાં આવશે.</div>
+<div id="login" class="box"><h3>Owner Login</h3><label>Admin Mobile</label><input value="7359364419" disabled><label>Demo PIN</label><input id="demoPin" type="password" placeholder="Enter demo PIN"><button onclick="login()">Login to Dashboard</button><p id="loginMsg" class="small" style="color:var(--red)"></p></div>
+<div id="dashboard" class="hidden"><div class="tabs"><button onclick="tab('orders')">Orders</button><button class="alt" onclick="tab('manage')">Manage Products</button><button class="alt" onclick="tab('settings')">Store Settings</button><button class="red" onclick="logout()">Logout</button></div>
+<div id="ordersTab" class="box"><h3>Customer Orders</h3><div id="ordersList"></div></div>
+<div id="manageTab" class="box hidden"><h3>Add New Product</h3><div class="formgrid"><div><label>Product Name</label><input id="newName"></div><div><label>Price ₹</label><input id="newPrice" type="number" min="1"></div><div><label>Category</label><select id="newCategory"><option>3D Photo Frames</option><option>3D Name Plates</option><option>3D Statues</option><option>3D Decorative Items</option><option>Custom 3D Designs</option></select></div><div><label>Photo URL (optional)</label><input id="newImage"></div></div><label>Description</label><textarea id="newDesc"></textarea><button onclick="addProduct()">Add Product</button><h3>Current Products</h3><div id="manageList"></div></div>
+<div id="settingsTab" class="box hidden"><h3>Store Information</h3><p>Store: <b>RK FRAME</b></p><p>Owner contact: <b>7359364419</b></p><p>Delivery: All India (India Post tracking entry supported in orders)</p><p class="muted small">Live deployment, secure OTP, payment gateway and message notification will be configured only after your approval.</p></div>
+</div></section>
+</main><footer>© <span id="year"></span> RK FRAME · 3D Printed Products · 7359364419</footer>
+<script>
+const defaults=[
+{id:1,name:"3D Photo Frame",price:550,category:"3D Photo Frames",desc:"તમારા ફોટા સાથે સુંદર કસ્ટમ 3D ફ્રેમ.",image:""},
+{id:2,name:"3D Name Plate",price:450,category:"3D Name Plates",desc:"તમારા નામ અને પસંદગી પ્રમાણે ડિઝાઇન.",image:""},
+{id:3,name:"3D Statue",price:900,category:"3D Statues",desc:"કસ્ટમ 3D પ્રિન્ટેડ સ્ટેચ્યુ.",image:""},
+{id:4,name:"3D Decorative Item",price:350,category:"3D Decorative Items",desc:"ઘર અને ગિફ્ટ માટે સુંદર 3D વસ્તુ.",image:""},
+{id:5,name:"Custom 3D Design",price:700,category:"Custom 3D Designs",desc:"તમારી જરૂરિયાત મુજબ કસ્ટમ ડિઝાઇન.",image:""}
+];
+let products=JSON.parse(localStorage.getItem("rkprev_products")||"null")||defaults;
+let cart=JSON.parse(localStorage.getItem("rkprev_cart")||"[]");
+let orders=JSON.parse(localStorage.getItem("rkprev_orders")||"[]");
+const save=()=>{localStorage.setItem("rkprev_products",JSON.stringify(products));localStorage.setItem("rkprev_cart",JSON.stringify(cart));localStorage.setItem("rkprev_orders",JSON.stringify(orders))};
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(id){["shop","cart","confirmation","admin"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");if(id==="shop")renderShop();if(id==="cart")renderCart();if(id==="admin"){}}
+function renderShop(){let q=($("search").value||"").toLowerCase();$("products").innerHTML=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q)).map(p=>`<article class="card"><div class="pic">${p.image?`<img src="${esc(p.image)}">`:"✦"}</div><div class="body"><div class="muted small">${esc(p.category)}</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.desc)}</p><div class="price">₹${p.price.toLocaleString("en-IN")}</div><button onclick="addCart(${p.id})">Add to Cart</button></div></article>`).join("")||"<p>કોઈ પ્રોડક્ટ મળ્યો નથી.</p>"}
+function addCart(id){let p=products.find(p=>p.id===id),old=cart.find(p=>p.id===id);if(old)old.qty++;else cart.push({...p,qty:1});save();count();alert("Cartમાં ઉમેરાયો.")}
+function count(){$("count").textContent=cart.reduce((n,p)=>n+p.qty,0)}
+function renderCart(){$("cartBody").innerHTML=cart.length?cart.map(p=>`<div class="cartrow"><span>${esc(p.name)} × ${p.qty}</span><b>₹${p.price*p.qty}</b></div>`).join("")+`<h3>Total: ₹${cart.reduce((n,p)=>n+p.price*p.qty,0)}</h3>`:"<p class='muted'>Cart ખાલી છે.</p>"}
+function checkout(){if(!cart.length)return alert("Cart ખાલી છે.");let phone=v("custPhone"),pin=v("custPin");if(!v("custName")||! /^[6-9]\d{9}$/.test(phone)||!v("custCity")||!v("custDistrict")||!v("custState")||! /^\d{6}$/.test(pin)||!v("custAddress"))return alert("બધી વિગતો સાચી રીતે भरो.");let id="RK-"+Date.now().toString().slice(-7),total=cart.reduce((n,p)=>n+p.price*p.qty,0),isUpi=$("payment").value.includes("UPI");orders.unshift({id,items:cart.map(p=>({name:p.name,qty:p.qty,price:p.price})),total,name:v("custName"),phone,city:v("custCity"),district:v("custDistrict"),state:v("custState"),pin,address:v("custAddress"),payment:v("payment"),status:"New Order",tracking:"",date:new Date().toLocaleString("en-IN")});cart=[];save();count();show("confirmation");$("confirmationText").textContent=`તમારો Preview Order ${id} નોંધાયો છે. કુલ રકમ ₹${total}.`;$("upiPaymentBox").classList.toggle("hidden",!isUpi);if(isUpi){$("upiAmountText").textContent="₹"+total.toLocaleString("en-IN");let params=new URLSearchParams({pa:"6354132489@ptaxis",pn:"RK FRAME",am:total.toFixed(2),cu:"INR",tn:"RK FRAME Order "+id, tr:id});$("upiPayLink").href="upi://pay?"+params.toString();}}
+function copyUpi(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("6354132489@ptaxis").then(()=>alert("UPI ID Copy થયો."),()=>alert("UPI ID: 6354132489@ptaxis"));}else alert("UPI ID: 6354132489@ptaxis");}
+function login(){if(v("demoPin")!=="7359"){$("loginMsg").textContent="Demo PIN ખોટો છે.";return}$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");renderOrders();renderManage()}
+function logout(){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");$("demoPin").value=""}
+function tab(t){["orders","manage","settings"].forEach(x=>$(x+"Tab").classList.toggle("hidden",x!==t));if(t==="orders")renderOrders();if(t==="manage")renderManage()}
+function renderOrders(){$("ordersList").innerHTML=orders.length?orders.map((o,i)=>`<div class="box"><div class="row"><b>${esc(o.id)} · ${esc(o.name)}</b><span class="badge">${esc(o.status)}</span></div><p>${o.items.map(p=>esc(p.name)+" × "+p.qty+" — ₹"+p.price*p.qty).join("<br>")}<br><b>Total: ₹${o.total}</b></p><p class="muted small">${esc(o.phone)}<br>${esc(o.address)}, ${esc(o.city)}, ${esc(o.district)}, ${esc(o.state)} - ${esc(o.pin)}<br>${esc(o.date)} · ${esc(o.payment)}</p><div class="actions"><button onclick="status(${i},'Accepted')">Accept</button><button class="alt" onclick="status(${i},'Processing')">Processing</button><button class="alt" onclick="status(${i},'Ready to Ship')">Ready to Ship</button><button class="alt" onclick="status(${i},'Shipped')">Shipped</button><button class="alt" onclick="status(${i},'Delivered')">Delivered</button><button class="red" onclick="status(${i},'Rejected')">Reject</button></div><label>India Post Tracking Number</label><input id="track${i}" value="${esc(o.tracking)}" placeholder="Tracking number"><button class="alt" onclick="tracking(${i})">Save Tracking</button></div>`).join(""):"<p class='muted'>હજુ કોઈ Preview Order નથી. Storeમાંથી ટેસ્ટ ઓર્ડર મૂકી જુઓ.</p>"}
+function status(i,s){orders[i].status=s;save();renderOrders()}
+function tracking(i){orders[i].tracking=$("track"+i).value;save();alert("Previewમાં Tracking સેવ થયું.")}
+function addProduct(){let name=v("newName"),price=Number(v("newPrice"));if(!name||price<=0)return alert("પ્રોડક્ટનું નામ અને સાચી કિંમત નાખો.");products.unshift({id:Date.now(),name,price,category:v("newCategory"),desc:v("newDesc"),image:v("newImage")});save();renderManage();renderShop();alert("પ્રોડક્ટ ઉમેરાયો.")}
+function renderManage(){$("manageList").innerHTML=products.map(p=>`<div class="line row"><span>${esc(p.name)} — ₹${p.price}</span><button class="red" onclick="removeProduct(${p.id})">Delete</button></div>`).join("")}
+function removeProduct(id){if(confirm("આ પ્રોડક્ટ કાઢી નાખવો છે?")){products=products.filter(p=>p.id!==id);save();renderManage();renderShop()}}
+$("year").textContent=new Date().getFullYear();renderShop();count();
+</script>
+</body></html>
