@@ -7,283 +7,428 @@
 <title>RK FRAME | 3D Printed Products</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b0d12;--card:#171d28;--line:#30394a;--gold:#f2bd58;--muted:#aeb8c8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui}.wrap{max-width:1050px;margin:auto;padding:16px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top{padding:12px 0;border-bottom:1px solid var(--line)}.brand{font-size:25px;font-weight:900}.brand span,.price{color:var(--gold)}button{padding:11px 15px;border:0;border-radius:9px;background:var(--gold);font-weight:700;cursor:pointer}.secondary{background:#293244;color:white;border:1px solid var(--line)}.danger{background:#923b42;color:white}.hero,.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:15px}.hero{padding:30px;margin:20px 0}.hero h1{font-size:clamp(28px,5vw,45px);margin:5px 0}.muted,.small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}.card{overflow:hidden}.card img,.placeholder{width:100%;height:180px;object-fit:cover;background:#252e3d}.placeholder{display:grid;place-items:center;color:var(--muted)}.body,.panel{padding:15px}.price{font-size:20px;font-weight:800}.section{margin:25px 0}.hidden{display:none!important}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;background:#0e131c;color:white;border:1px solid var(--line);border-radius:8px}textarea{min-height:65px}.row>*{flex:1}.item{padding:10px 0;border-bottom:1px solid var(--line)}a{color:var(--gold)}footer{text-align:center;color:var(--muted);padding:25px}
+:root{color-scheme:dark;--bg:#0b0d12;--card:#171d28;--line:#30394a;--gold:#f2bd58;--muted:#aeb8c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:15px system-ui}
+.wrap{max-width:1050px;margin:auto;padding:16px}
+.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top{padding:12px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:900}
+.brand span,.price{color:var(--gold)}
+button{padding:11px 15px;border:0;border-radius:9px;background:var(--gold);font-weight:700;cursor:pointer}
+.secondary{background:#293244;color:white;border:1px solid var(--line)}
+.danger{background:#923b42;color:white}
+.hero,.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:15px}
+.hero{padding:30px;margin:20px 0}
+.hero h1{font-size:clamp(28px,5vw,45px);margin:5px 0}
+.muted,.small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.card{overflow:hidden}
+.card img,.placeholder{width:100%;height:180px;object-fit:cover;background:#252e3d}
+.placeholder{display:grid;place-items:center;color:var(--muted)}
+.body,.panel{padding:15px}
+.price{font-size:20px;font-weight:800}
+.section{margin:25px 0}
+.hidden{display:none!important}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:11px;background:#0e131c;color:white;border:1px solid var(--line);border-radius:8px}
+textarea{min-height:65px}
+.row>*{flex:1}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}
+a{color:var(--gold)}
+footer{text-align:center;color:var(--muted);padding:25px}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header class="top">
-<div class="brand">RK <span>FRAME</span><div class="small">3D PRINTED PRODUCTS</div></div>
-<div><button class="secondary" id="cartOpen">Cart (<b id="count">0</b>)</button> <button class="secondary" id="adminOpen">Admin</button></div>
+  <div class="brand">RK <span>FRAME</span><div class="small">3D PRINTED PRODUCTS</div></div>
+  <div>
+    <button class="secondary" id="cartOpen">Cart (<b id="count">0</b>)</button>
+    <button class="secondary" id="adminOpen">Admin</button>
+  </div>
 </header>
 
 <section class="hero">
-<div class="price">CUSTOM 3D PRINTING</div>
-<h1>Make your ideas real.</h1>
-<p class="muted">3D Photo Frames · 3D Name Plates · 3D Statues · Decorative Items · Custom 3D Designs</p>
-<b>All India Delivery Available</b>
-<p><a href="https://wa.me/917359364419">WhatsApp: 7359364419</a></p>
+  <div class="price">CUSTOM 3D PRINTING</div>
+  <h1>Make your ideas real.</h1>
+  <p class="muted">3D Photo Frames · 3D Name Plates · 3D Statues · Decorative Items · Custom 3D Designs</p>
+  <b>All India Delivery Available</b>
+  <p><a href="https://wa.me/917359364419">WhatsApp: 7359364419</a></p>
 </section>
 
 <section class="section">
-<h2>Our Products</h2>
-<div id="products" class="grid">Loading products…</div>
+  <h2>Our Products</h2>
+  <div id="products" class="grid">Loading products…</div>
 </section>
 
 <section id="cart" class="panel hidden">
-<div class="row"><h2>Your Cart</h2><button class="secondary" id="cartClose">Close</button></div>
-<div id="cartItems"></div>
-<h3 id="total">Total: ₹0</h3>
-<h3>Delivery Details</h3>
-<form id="checkout">
-<div class="row">
-<div><label>Full name *</label><input name="customer_name" required></div>
-<div><label>Mobile *</label><input name="customer_phone" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
-</div>
-<label>Full address *</label><textarea name="address" required></textarea>
-<div class="row">
-<div><label>Village / City *</label><input name="city" required></div>
-<div><label>District *</label><input name="district" required></div>
-</div>
-<div class="row">
-<div><label>State *</label><input name="state" value="Gujarat" required></div>
-<div><label>PIN code *</label><input name="pincode" pattern="[0-9]{6}" maxlength="6" required></div>
-</div>
-<label>Payment</label>
-<select name="payment_method"><option value="COD">Cash on Delivery (COD)</option></select>
-<p class="small">Online payment is not enabled yet. COD only.</p>
-<button>Place Order</button>
-</form>
-<p id="checkoutMsg" class="muted"></p>
+  <div class="row"><h2>Your Cart</h2><button class="secondary" id="cartClose">Close</button></div>
+  <div id="cartItems"></div>
+  <h3 id="total">Total: ₹0</h3>
+  <h3>Delivery Details</h3>
+  <form id="checkout">
+    <div class="row">
+      <div><label>Full name *</label><input name="customer_name" required></div>
+      <div><label>Mobile *</label><input name="customer_phone" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
+    </div>
+    <label>Full address *</label><textarea name="address" required></textarea>
+    <div class="row">
+      <div><label>Village / City *</label><input name="city" required></div>
+      <div><label>District *</label><input name="district" required></div>
+    </div>
+    <div class="row">
+      <div><label>State *</label><input name="state" value="Gujarat" required></div>
+      <div><label>PIN code *</label><input name="pincode" pattern="[0-9]{6}" maxlength="6" required></div>
+    </div>
+    <label>Payment</label>
+    <select name="payment_method"><option value="COD">Cash on Delivery (COD)</option></select>
+    <p class="small">Online payment is not enabled yet. COD only.</p>
+    <button>Place Order</button>
+  </form>
+  <p id="checkoutMsg" class="muted"></p>
 </section>
 
 <section id="admin" class="panel hidden">
-<div class="row"><h2>RK FRAME Admin</h2><button class="secondary" id="adminClose">Close</button></div>
-<div id="login">
-<p class="muted">Use the admin email and password already created in Supabase.</p>
-<form id="loginForm">
-<label>Email</label><input name="email" type="email" required>
-<label>Password</label><input name="password" type="password" required>
-<br><br><button>Login</button>
-</form>
-<p id="loginMsg"></p>
-</div>
+  <div class="row"><h2>RK FRAME Admin</h2><button class="secondary" id="adminClose">Close</button></div>
 
-<div id="recoveryBox" class="hidden">
-<h3>Set a new admin password</h3>
-<p class="muted">Recovery link verified. Enter your new password below.</p>
-<form id="recoveryForm">
-<label>New password (at least 8 characters)</label>
-<input name="password" type="password" minlength="8" required>
-<label>Confirm new password</label>
-<input name="confirm" type="password" minlength="8" required>
-<br><br><button>Save new password</button>
-</form>
-<p id="recoveryMsg"></p>
-</div>
+  <div id="login">
+    <p class="muted">Use the admin email and password already created in Supabase.</p>
+    <form id="loginForm">
+      <label>Email</label><input name="email" type="email" required>
+      <label>Password</label><input name="password" type="password" required>
+      <br><br><button>Login</button>
+    </form>
+    <p id="loginMsg"></p>
+  </div>
 
-<div id="tools" class="hidden">
-<p><button id="productsTab">Manage Products</button> <button class="secondary" id="ordersTab">Orders</button> <button class="secondary" id="logout">Log out</button></p>
-<div id="productTools">
-<h3>Add / Edit Product</h3>
-<form id="productForm">
-<input type="hidden" name="id">
-<label>Product name *</label><input name="name" required>
-<div class="row">
-<div><label>Category</label><select name="category"><option>3D Photo Frame</option><option>3D Name Plate</option><option>3D Statue</option><option>3D Decorative Item</option><option>Custom 3D Design</option></select></div>
-<div><label>Price (₹) *</label><input name="price" type="number" min="1" step=".01" required></div>
-</div>
-<label>Description / Size</label><textarea name="description"></textarea>
-<label>Product photo (choose from phone/computer)</label>
-<input name="product_photo" type="file" accept="image/*">
-<p class="small">ફોટો પસંદ કર્યા પછી Save Product દબાવો. ફોટો Supabase Storageમાં અપલોડ થશે. મહત્તમ 5 MB.</p>
-<input type="hidden" name="image_url">
-<div id="photoPreview" class="small"></div>
-<button>Save Product</button> <button type="button" class="secondary" id="clearForm">Clear</button>
-</form>
-<h3>Products</h3><div id="adminProducts"></div>
-</div>
-<div id="orderTools" class="hidden"><h3>Customer Orders</h3><div id="ordersList"></div></div>
-</div>
+  <div id="recoveryBox" class="hidden">
+    <h3>Set a new admin password</h3>
+    <p class="muted">Recovery link verified. Enter your new password below.</p>
+    <form id="recoveryForm">
+      <label>New password (at least 8 characters)</label>
+      <input name="password" type="password" minlength="8" required>
+      <label>Confirm new password</label>
+      <input name="confirm" type="password" minlength="8" required>
+      <br><br><button>Save new password</button>
+    </form>
+    <p id="recoveryMsg"></p>
+  </div>
+
+  <div id="tools" class="hidden">
+    <p>
+      <button id="productsTab">Manage Products</button>
+      <button class="secondary" id="ordersTab">Orders</button>
+      <button class="secondary" id="logout">Log out</button>
+    </p>
+
+    <div id="productTools">
+      <h3>Add / Edit Product</h3>
+      <form id="productForm">
+        <input type="hidden" name="id">
+        <label>Product name *</label><input name="name" required>
+        <div class="row">
+          <div>
+            <label>Category</label>
+            <select name="category">
+              <option>3D Photo Frame</option>
+              <option>3D Name Plate</option>
+              <option>3D Statue</option>
+              <option>3D Decorative Item</option>
+              <option>Custom 3D Design</option>
+            </select>
+          </div>
+          <div><label>Price (₹) *</label><input name="price" type="number" min="1" step=".01" required></div>
+        </div>
+        <label>Description / Size</label><textarea name="description"></textarea>
+        <label>Product photo (choose from phone/computer)</label>
+        <input name="product_photo" type="file" accept="image/*">
+        <p class="small">ફોટો પસંદ કર્યા પછી Save Product દબાવો. ફોટો Supabase Storageમાં અપલોડ થશે. મહત્તમ 5 MB.</p>
+        <input type="hidden" name="image_url">
+        <div id="photoPreview" class="small"></div>
+        <button>Save Product</button>
+        <button type="button" class="secondary" id="clearForm">Clear</button>
+      </form>
+      <h3>Products</h3><div id="adminProducts"></div>
+    </div>
+
+    <div id="orderTools" class="hidden">
+      <h3>Customer Orders</h3><div id="ordersList"></div>
+    </div>
+  </div>
 </section>
+
 <footer>© RK FRAME · All India Delivery</footer>
 </div>
 
 <script>
-const db=window.supabase.createClient("https://efpwrmcyqpwgmczdcqo.supabase.co","sb_publishable_Ty1iScZ5is35Wv0TLo6p8A_cLPgUJAU-");
+const db=window.supabase.createClient(
+  "https://efpwrmcyqpwgmczdcqo.supabase.co",
+  "sb_publishable_Ty1iScZ5is35Wv0TLo6p8A_cLPgUJAU-",
+  {
+    auth:{
+      flowType:"pkce",
+      detectSessionInUrl:true,
+      persistSession:true,
+      autoRefreshToken:true
+    }
+  }
+);
+
 let products=[],cart=[];
-const $=s=>document.querySelector(s),ru=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const $=s=>document.querySelector(s);
+const ru=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 async function loadProducts(){
-let {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
-if(error){$("#products").textContent="Products could not load. Refresh the page.";return}
-products=data||[];renderProducts()
+  let {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
+  if(error){$("#products").textContent="Products could not load. Refresh the page.";return}
+  products=data||[];
+  renderProducts();
 }
+
 function renderProducts(){
-$("#products").innerHTML=products.length?products.map(p=>`<article class="card">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`:'<div class="placeholder">RK FRAME</div>'}<div class="body"><b>${esc(p.name)}</b><p class="small">${esc(p.category||"")}</p><p class="muted">${esc(p.description||"")}</p><div class="price">${ru(p.price)}</div><button onclick="addCart('${p.id}')">Add to Cart</button></div></article>`).join(""):'<p class="muted">Products will appear here soon.</p>'
+  $("#products").innerHTML=products.length
+    ?products.map(p=>`<article class="card">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`:'<div class="placeholder">RK FRAME</div>'}<div class="body"><b>${esc(p.name)}</b><p class="small">${esc(p.category||"")}</p><p class="muted">${esc(p.description||"")}</p><div class="price">${ru(p.price)}</div><button onclick="addCart('${p.id}')">Add to Cart</button></div></article>`).join("")
+    :'<p class="muted">Products will appear here soon.</p>';
 }
+
 window.addCart=id=>{
-let p=products.find(x=>x.id===id),old=cart.find(x=>x.id===id);
-if(old)old.quantity++;else cart.push({id:p.id,name:p.name,price:+p.price,quantity:1});
-renderCart()
+  let p=products.find(x=>x.id===id);
+  if(!p)return;
+  let old=cart.find(x=>x.id===id);
+  if(old)old.quantity++;
+  else cart.push({id:p.id,name:p.name,price:+p.price,quantity:1});
+  renderCart();
 };
-window.removeCart=id=>{cart=cart.filter(x=>x.id!==id);renderCart()};
+
+window.removeCart=id=>{
+  cart=cart.filter(x=>x.id!==id);
+  renderCart();
+};
+
 function renderCart(){
-$("#count").textContent=cart.reduce((a,x)=>a+x.quantity,0);
-$("#cartItems").innerHTML=cart.map(x=>`<div class="item row"><span>${esc(x.name)} × ${x.quantity}</span><span>${ru(x.price*x.quantity)} <button class="danger" onclick="removeCart('${x.id}')">×</button></span></div>`).join("")||"Cart is empty.";
-$("#total").textContent="Total: "+ru(cart.reduce((a,x)=>a+x.price*x.quantity,0))
+  $("#count").textContent=cart.reduce((a,x)=>a+x.quantity,0);
+  $("#cartItems").innerHTML=cart.map(x=>`<div class="item row"><span>${esc(x.name)} × ${x.quantity}</span><span>${ru(x.price*x.quantity)} <button class="danger" onclick="removeCart('${x.id}')">×</button></span></div>`).join("")||"Cart is empty.";
+  $("#total").textContent="Total: "+ru(cart.reduce((a,x)=>a+x.price*x.quantity,0));
 }
+
 $("#cartOpen").onclick=()=>$("#cart").classList.remove("hidden");
 $("#cartClose").onclick=()=>$("#cart").classList.add("hidden");
 
 $("#checkout").onsubmit=async e=>{
-e.preventDefault();
-if(!cart.length){$("#checkoutMsg").textContent="Cart is empty.";return}
-let f=Object.fromEntries(new FormData(e.target));
-f.items=cart.map(x=>({product_id:x.id,quantity:x.quantity}));
-$("#checkoutMsg").textContent="Placing order…";
-let {data,error}=await db.rpc("place_customer_order",{order_data:f});
-if(error){$("#checkoutMsg").textContent="Order failed: "+error.message;return}
-$("#checkoutMsg").textContent="Order placed. Order number: "+data;
-cart=[];renderCart();e.target.reset()
+  e.preventDefault();
+  if(!cart.length){$("#checkoutMsg").textContent="Cart is empty.";return}
+  let f=Object.fromEntries(new FormData(e.target));
+  f.items=cart.map(x=>({product_id:x.id,quantity:x.quantity}));
+  $("#checkoutMsg").textContent="Placing order…";
+  let {data,error}=await db.rpc("place_customer_order",{order_data:f});
+  if(error){$("#checkoutMsg").textContent="Order failed: "+error.message;return}
+  $("#checkoutMsg").textContent="Order placed. Order number: "+data;
+  cart=[];
+  renderCart();
+  e.target.reset();
 };
 
 $("#adminOpen").onclick=()=>$("#admin").classList.remove("hidden");
 $("#adminClose").onclick=()=>$("#admin").classList.add("hidden");
 
 function setAdmin(ok){
-$("#login").classList.toggle("hidden",ok);
-$("#tools").classList.toggle("hidden",!ok);
-if(ok)loadAdminProducts()
+  $("#login").classList.toggle("hidden",ok);
+  $("#tools").classList.toggle("hidden",!ok);
+  if(ok)loadAdminProducts();
 }
 
 $("#loginForm").onsubmit=async e=>{
-e.preventDefault();
-let f=Object.fromEntries(new FormData(e.target));
-let {error}=await db.auth.signInWithPassword({email:f.email,password:f.password});
-$("#loginMsg").textContent=error?error.message:"Signed in.";
-if(!error)setAdmin(true)
+  e.preventDefault();
+  let f=Object.fromEntries(new FormData(e.target));
+  let {error}=await db.auth.signInWithPassword({email:f.email,password:f.password});
+  $("#loginMsg").textContent=error?error.message:"Signed in.";
+  if(!error)setAdmin(true);
 };
 
 /* PASSWORD RECOVERY */
 function showRecoveryForm(){
-$("#login").classList.add("hidden");
-$("#recoveryBox").classList.remove("hidden");
-$("#admin").classList.remove("hidden");
+  $("#admin").classList.remove("hidden");
+  $("#login").classList.add("hidden");
+  $("#tools").classList.add("hidden");
+  $("#recoveryBox").classList.remove("hidden");
 }
 
 $("#recoveryForm").onsubmit=async e=>{
-e.preventDefault();
-let f=Object.fromEntries(new FormData(e.target));
-if(f.password.length<8){
-$("#recoveryMsg").textContent="Password must be at least 8 characters.";
-return
-}
-if(f.password!==f.confirm){
-$("#recoveryMsg").textContent="Passwords do not match.";
-return
-}
-$("#recoveryMsg").textContent="Saving password…";
-let {error}=await db.auth.updateUser({password:f.password});
-if(error){
-$("#recoveryMsg").textContent="Password update failed: "+error.message;
-return
-}
-$("#recoveryMsg").textContent="Password updated. You can now log in with your new password.";
-e.target.reset();
-$("#recoveryBox").classList.add("hidden");
-$("#login").classList.remove("hidden");
-$("#loginMsg").textContent="Password updated. Please sign in.";
-history.replaceState(null,"",location.pathname+location.search)
+  e.preventDefault();
+  let f=Object.fromEntries(new FormData(e.target));
+
+  if(f.password.length<8){
+    $("#recoveryMsg").textContent="Password must be at least 8 characters.";
+    return;
+  }
+  if(f.password!==f.confirm){
+    $("#recoveryMsg").textContent="Passwords do not match.";
+    return;
+  }
+
+  $("#recoveryMsg").textContent="Saving password…";
+
+  let {data,error}=await db.auth.getSession();
+  if(error || !data.session){
+    $("#recoveryMsg").textContent="Recovery session missing. Open the latest password reset email link again.";
+    return;
+  }
+
+  let result=await db.auth.updateUser({password:f.password});
+  if(result.error){
+    $("#recoveryMsg").textContent="Password update failed: "+result.error.message;
+    return;
+  }
+
+  $("#recoveryMsg").textContent="Password updated. You can now log in with your new password.";
+  e.target.reset();
+  await db.auth.signOut();
+  $("#recoveryBox").classList.add("hidden");
+  $("#login").classList.remove("hidden");
+  $("#loginMsg").textContent="Password updated. Please sign in.";
+  history.replaceState(null,"",location.pathname);
 };
+
+/* Handle Supabase recovery links */
+(async()=>{
+  const params=new URLSearchParams(window.location.search);
+  const code=params.get("code");
+  const hash=window.location.hash;
+  const isRecovery=!!code || hash.includes("type=recovery") || hash.includes("access_token=");
+
+  if(!isRecovery)return;
+
+  showRecoveryForm();
+  $("#recoveryMsg").textContent="Verifying recovery link…";
+
+  if(code){
+    const {data,error}=await db.auth.exchangeCodeForSession(code);
+    if(error){
+      $("#recoveryMsg").textContent="Recovery link error: "+error.message;
+      return;
+    }
+    showRecoveryForm();
+    $("#recoveryMsg").textContent="";
+    return;
+  }
+
+  const {data,error}=await db.auth.getSession();
+  if(error || !data.session){
+    $("#recoveryMsg").textContent="Recovery session could not be verified. Please request a fresh link.";
+    return;
+  }
+
+  showRecoveryForm();
+  $("#recoveryMsg").textContent="";
+})();
 
 db.auth.onAuthStateChange((event)=>{
-if(event==="PASSWORD_RECOVERY")showRecoveryForm()
+  if(event==="PASSWORD_RECOVERY")showRecoveryForm();
 });
-if(location.hash.includes("type=recovery") || location.hash.includes("access_token=")){
-showRecoveryForm()
-}
 /* END PASSWORD RECOVERY */
 
-$("#logout").onclick=async()=>{await db.auth.signOut();setAdmin(false)};
+$("#logout").onclick=async()=>{
+  await db.auth.signOut();
+  setAdmin(false);
+};
+
 $("#productsTab").onclick=()=>{
-$("#productTools").classList.remove("hidden");
-$("#orderTools").classList.add("hidden")
+  $("#productTools").classList.remove("hidden");
+  $("#orderTools").classList.add("hidden");
 };
+
 $("#ordersTab").onclick=()=>{
-$("#productTools").classList.add("hidden");
-$("#orderTools").classList.remove("hidden");
-loadOrders()
+  $("#productTools").classList.add("hidden");
+  $("#orderTools").classList.remove("hidden");
+  loadOrders();
 };
-$("#clearForm").onclick=()=>{$("#productForm").reset();$("#photoPreview").textContent=""};
+
+$("#clearForm").onclick=()=>{
+  $("#productForm").reset();
+  $("#photoPreview").textContent="";
+};
+
 $("#productForm").elements.product_photo.onchange=e=>{
-let file=e.target.files[0];
-$("#photoPreview").textContent=file?`Selected: ${file.name} (${Math.round(file.size/1024)} KB)`:""
+  let file=e.target.files[0];
+  $("#photoPreview").textContent=file?`Selected: ${file.name} (${Math.round(file.size/1024)} KB)`:"";
 };
 
 async function uploadProductPhoto(file){
-if(!file)return null;
-if(!file.type.startsWith("image/"))throw new Error("ફક્ત image file પસંદ કરો.");
-if(file.size>5*1024*1024)throw new Error("ફોટો 5 MBથી નાનો રાખો.");
-let ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
-let path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-let {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
-if(error)throw error;
-return db.storage.from("product-images").getPublicUrl(path).data.publicUrl
+  if(!file)return null;
+  if(!file.type.startsWith("image/"))throw new Error("ફક્ત image file પસંદ કરો.");
+  if(file.size>5*1024*1024)throw new Error("ફોટો 5 MBથી નાનો રાખો.");
+  let ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  let path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  let {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+  if(error)throw error;
+  return db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
 }
 
 $("#productForm").onsubmit=async e=>{
-e.preventDefault();
-let form=e.target,f=Object.fromEntries(new FormData(form)),id=f.id,file=form.elements.product_photo.files[0];
-delete f.id;delete f.product_photo;f.price=+f.price;f.active=true;
-try{
-if(file)f.image_url=await uploadProductPhoto(file);
-else if(!f.image_url)delete f.image_url;
-let q=id?db.from("products").update(f).eq("id",id):db.from("products").insert(f);
-let {error}=await q;
-if(error)throw error;
-alert("Product saved.");
-form.reset();$("#photoPreview").textContent="";
-loadAdminProducts();loadProducts()
-}catch(err){alert("Save failed: "+(err.message||err))}
+  e.preventDefault();
+  let form=e.target,f=Object.fromEntries(new FormData(form)),id=f.id,file=form.elements.product_photo.files[0];
+  delete f.id;
+  delete f.product_photo;
+  f.price=+f.price;
+  f.active=true;
+
+  try{
+    if(file)f.image_url=await uploadProductPhoto(file);
+    else if(!f.image_url)delete f.image_url;
+
+    let q=id?db.from("products").update(f).eq("id",id):db.from("products").insert(f);
+    let {error}=await q;
+    if(error)throw error;
+
+    alert("Product saved.");
+    form.reset();
+    $("#photoPreview").textContent="";
+    loadAdminProducts();
+    loadProducts();
+  }catch(err){
+    alert("Save failed: "+(err.message||err));
+  }
 };
 
 async function loadAdminProducts(){
-let {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
-if(error){$("#adminProducts").textContent=error.message;return}
-$("#adminProducts").innerHTML=(data||[]).map(p=>`<div class="item row"><span><b>${esc(p.name)}</b><br>${ru(p.price)} · ${p.active?"Active":"Hidden"}</span><span><button class="secondary" onclick="editProduct('${p.id}')">Edit</button> <button class="danger" onclick="hideProduct('${p.id}',${!p.active})">${p.active?"Hide":"Show"}</button></span></div>`).join("")||"No products yet."
+  let {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+  if(error){$("#adminProducts").textContent=error.message;return}
+  $("#adminProducts").innerHTML=(data||[]).map(p=>`<div class="item row"><span><b>${esc(p.name)}</b><br>${ru(p.price)} · ${p.active?"Active":"Hidden"}</span><span><button class="secondary" onclick="editProduct('${p.id}')">Edit</button> <button class="danger" onclick="hideProduct('${p.id}',${!p.active})">${p.active?"Hide":"Show"}</button></span></div>`).join("")||"No products yet.";
 }
 
 window.editProduct=async id=>{
-let {data}=await db.from("products").select("*").eq("id",id).single();
-if(!data)return;
-let f=$("#productForm");
-["id","name","category","price","description","image_url"].forEach(k=>f.elements[k].value=data[k]??"");
-$("#photoPreview").textContent=data.image_url?"Current photo saved. Select another photo only to replace it.":"";
-f.scrollIntoView({behavior:"smooth"})
+  let {data}=await db.from("products").select("*").eq("id",id).single();
+  if(!data)return;
+  let f=$("#productForm");
+  ["id","name","category","price","description","image_url"].forEach(k=>f.elements[k].value=data[k]??"");
+  $("#photoPreview").textContent=data.image_url?"Current photo saved. Select another photo only to replace it.":"";
+  f.scrollIntoView({behavior:"smooth"});
 };
 
 window.hideProduct=async(id,active)=>{
-let {error}=await db.from("products").update({active}).eq("id",id);
-if(error)alert(error.message);else{loadAdminProducts();loadProducts()}
+  let {error}=await db.from("products").update({active}).eq("id",id);
+  if(error)alert(error.message);
+  else{loadAdminProducts();loadProducts();}
 };
 
 async function loadOrders(){
-let {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
-if(error){$("#ordersList").textContent=error.message;return}
-$("#ordersList").innerHTML=data?.length?data.map(o=>`<div class="panel"><b>${esc(o.order_number)}</b> · ${esc(o.status)}<p>${esc(o.customer_name)} · ${esc(o.customer_phone)}<br>${esc(o.address)}, ${esc(o.city)}, ${esc(o.district)}, ${esc(o.state)} - ${esc(o.pincode)}</p><b>${ru(o.total_amount)}</b><div class="row"><div><label>Status</label><select id="s${o.id}">${["New Order","Accepted","Processing","Shipped","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div><label>Tracking number</label><input id="t${o.id}" value="${esc(o.tracking_number||"")}"></div><button onclick="saveOrder('${o.id}')">Update</button></div></div>`).join(""):"No orders yet."
+  let {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error){$("#ordersList").textContent=error.message;return}
+  $("#ordersList").innerHTML=data?.length?data.map(o=>`<div class="panel"><b>${esc(o.order_number)}</b> · ${esc(o.status)}<p>${esc(o.customer_name)} · ${esc(o.customer_phone)}<br>${esc(o.address)}, ${esc(o.city)}, ${esc(o.district)}, ${esc(o.state)} - ${esc(o.pincode)}</p><b>${ru(o.total_amount)}</b><div class="row"><div><label>Status</label><select id="s${o.id}">${["New Order","Accepted","Processing","Shipped","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div><label>Tracking number</label><input id="t${o.id}" value="${esc(o.tracking_number||"")}"></div><button onclick="saveOrder('${o.id}')">Update</button></div></div>`).join(""):"No orders yet.";
 }
 
 window.saveOrder=async id=>{
-let {error}=await db.from("orders").update({status:$("#s"+id).value,tracking_number:$("#t"+id).value}).eq("id",id);
-alert(error?error.message:"Order updated.")
+  let {error}=await db.from("orders").update({status:$("#s"+id).value,tracking_number:$("#t"+id).value}).eq("id",id);
+  alert(error?error.message:"Order updated.");
 };
 
 (async()=>{
-let {data}=await db.auth.getSession();
-setAdmin(!!data.session);
-loadProducts()
+  let {data}=await db.auth.getSession();
+  setAdmin(!!data.session);
+  loadProducts();
 })();
 </script>
 </body>
