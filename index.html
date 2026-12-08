@@ -186,7 +186,10 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 async function loadProducts(){
 let {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
-if(error){$("#products").textContent="Products could not load. Refresh the page.";return}
+if(error){
+  $("#products").textContent="Error: "+error.message;
+  return;
+}
 products=data||[];
 renderProducts();
 }
